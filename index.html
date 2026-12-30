@@ -723,7 +723,7 @@
 // ============================================================
 // 1. BASELINE OFICIAL (backup_transpiratininga (2)_2.json + 3 Semanas)
 // ============================================================
-const ADMIN_PIN = "7353";
+const ADMIN_PIN = "0330";
 const OFFICIAL_IDS = ["7318","7338","7352","7353","7354","7355","7356","7357","7390","7391"];
 
 const FROTA_QR_LOCKED_PAYLOADS = Object.freeze(
@@ -1554,9 +1554,9 @@ function renderQRCodes() {
 
   grid.innerHTML = state.fleet.map(f => `
     <div class="qr-item">
-      <div class="qr-sticker">
+      <div class="qr-sticker">.
         <h3>FROTA ${f.id}</h3>
-        <canvas id="qr-canvas-${f.id}"></canvas>
+        <img id="qr-img-${f.id}" src="./${f.id}.png" alt="QR Code Frota ${f.id}" style="width:220px;height:220px;object-fit:contain;background:#fff;padding:8px;display:block;margin:0 auto;" />
         <div class="qr-meta"><strong>QR Code Fixo (Imutável)</strong><br/>${getQrPayload(f.id)}</div>
       </div>
       <div class="qr-actions no-print">
@@ -1564,10 +1564,6 @@ function renderQRCodes() {
         <button class="pill-btn btn-navy" style="justify-content:center;" onclick="printSticker('${f.id}')">Imprimir Adesivo</button>
       </div>
     </div>`).join("");
-
-  state.fleet.forEach(f => {
-    const cv = document.getElementById(`qr-canvas-${f.id}`);
-    if (cv) OfflineQR.drawToCanvas(cv, getQrPayload(f.id), 240);
   });
 }
 
@@ -1580,9 +1576,9 @@ function openOperatorLabel(id) {
 }
 
 function printSticker(id) {
-  const cv = document.getElementById(`qr-canvas-${id}`);
-  if (!cv) return;
-  const img = cv.toDataURL("image/png");
+  const imgEl = document.getElementById(`qr-img-${id}`);
+ if (!imgEl) return;
+  const img = imgEl.src;
   const w = window.open("", "_blank", "width=420,height=500");
   w.document.write(`<html><head><title>FROTA ${id}</title><style>
     body{font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
